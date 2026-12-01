@@ -1,0 +1,53 @@
+---
+import { nav, company, tel } from "../data/site.js";
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="/images/logo-svs.png" alt="Stillesby Ventilasjon Service AS" width="178" height="80" />
+        <p>Ventilasjon, service og automatikk for offentlig sektor, industri og næringsbygg. Siden 1994.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Meny</h4>
+        <ul>
+          {nav.map((n) => <li>{n.href ? <a href={n.href}>{n.label}</a> : <a aria-disabled="true" class="is-empty">{n.label}</a>}</li>)}
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><a href={tel(company.phoneOffice)}>Kontor {company.phoneOffice}</a></li>
+          <li><a href={tel(company.phoneMobile)}>Mobil {company.phoneMobile}</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Adresse</h4>
+        <ul>
+          <li>Besøk: {company.visit}</li>
+          <li>Faktura: {company.invoice}</li>
+          <li>Org.nr {company.orgnr}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {new Date().getFullYear()} {company.name}</span>
+      <a aria-disabled="true" class="is-empty">Personvern</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink-strong); color: #b9c0c8; padding: 88px 0 32px; font-size: .95rem; }
+  .footer__top { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1.3fr; gap: 48px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .footer__brand img { height: 56px; width: auto; filter: brightness(0) invert(1); }
+  .footer__brand p { margin-top: 22px; max-width: 34ch; line-height: 1.7; }
+  .footer h4 { color: var(--white); font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 18px; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer a { transition: color .25s; }
+  .footer a:not(.is-empty):hover { color: var(--teal); }
+  .footer__bottom { display: flex; justify-content: space-between; padding-top: 28px; font-size: .85rem; color: #8a929b; }
+  @media (max-width: 900px) { .footer__top { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .footer__top { grid-template-columns: 1fr; } }
+</style>

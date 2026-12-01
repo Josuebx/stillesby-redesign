@@ -1,0 +1,301 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { company, team, tel } from "../data/site.js";
+
+const topics = [
+  { v: "ventilasjon", l: "Nytt anlegg / ombygging" },
+  { v: "service", l: "Service og vedlikehold" },
+  { v: "automatikk", l: "Automatikk" },
+  { v: "annet", l: "Annet" },
+];
+const groups = [
+  { v: "alle", l: "Alle" },
+  { v: "ledelse", l: "Ledelse og økonomi" },
+  { v: "prosjekt", l: "Prosjekt" },
+  { v: "service", l: "Service" },
+];
+---
+<Layout title="Kontakt — Stillesby Ventilasjon Service" description="Kontakt Stillesby Ventilasjon Service. Åpent alle hverdager hele året." active="/kontakt">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs reveal" aria-label="Brødsmuler"><a href="/">Forside</a><span>/</span><span>Kontakt</span></nav>
+      <div class="page-hero__grid">
+        <div class="reveal">
+          <span class="eyebrow">Kontakt oss</span>
+          <h1>Hvordan kan vi hjelpe deg?</h1>
+        </div>
+        <p class="lead reveal" style="--d:120ms">Vi holder åpent alle hverdager hele året. Ring oss, send en e-post eller bruk skjemaet — så sørger vi for at riktig person tar kontakt.</p>
+      </div>
+
+      <div class="quick">
+        <a class="quick__item reveal" href={tel(company.phoneOffice)}>
+          <span class="quick__label">Kontor</span><span class="quick__val">{company.phoneOffice}</span><span class="quick__go" aria-hidden="true">→</span>
+        </a>
+        <a class="quick__item reveal" style="--d:80ms" href={tel(company.phoneMobile)}>
+          <span class="quick__label">Mobil</span><span class="quick__val">{company.phoneMobile}</span><span class="quick__go" aria-hidden="true">→</span>
+        </a>
+        <a class="quick__item reveal" style="--d:160ms" href={`mailto:${company.email}`}>
+          <span class="quick__label">E-post</span><span class="quick__val">{company.email}</span><span class="quick__go" aria-hidden="true">→</span>
+        </a>
+        <a class="quick__item reveal" style="--d:240ms" href="https://www.openstreetmap.org/search?query=Solheimveien%2070%2C%201473%20L%C3%B8renskog" target="_blank" rel="noopener">
+          <span class="quick__label">Besøk</span><span class="quick__val">Solheimveien 70, Lørenskog</span><span class="quick__go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact">
+      <form class="form reveal" novalidate data-form>
+        <div class="form__head">
+          <h2>Send en forespørsel</h2>
+          <p>Felt merket * må fylles ut.</p>
+        </div>
+
+        <fieldset class="topics">
+          <legend>Hva gjelder det?</legend>
+          <div class="topics__row">
+            {topics.map((t, i) => (
+              <label class="chip"><input type="radio" name="tema" value={t.v} checked={i === 0} /><span>{t.l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="grid2">
+          <div class="field">
+            <input id="navn" name="navn" type="text" placeholder=" " required autocomplete="name" />
+            <label for="navn">Ditt navn *</label>
+            <span class="err">Skriv inn navnet ditt.</span>
+          </div>
+          <div class="field">
+            <input id="tlf" name="telefon" type="tel" placeholder=" " autocomplete="tel" />
+            <label for="tlf">Ditt telefonnummer</label>
+          </div>
+        </div>
+        <div class="field">
+          <input id="epost" name="epost" type="email" placeholder=" " required autocomplete="email" />
+          <label for="epost">Din e-post *</label>
+          <span class="err">Skriv inn en gyldig e-postadresse.</span>
+        </div>
+        <div class="field">
+          <textarea id="melding" name="melding" rows="5" placeholder=" " required></textarea>
+          <label for="melding">Din forespørsel *</label>
+          <span class="err">Fortell oss kort hva det gjelder.</span>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="samtykke" required />
+          <span class="box" aria-hidden="true"></span>
+          <span>Jeg godtar at opplysningene brukes til kontakt *</span>
+        </label>
+        <span class="err err--consent">Du må godta for at vi kan kontakte deg.</span>
+
+        <button class="btn" type="submit">Send forespørsel <span class="arrow">→</span></button>
+
+        <div class="success" role="status" aria-live="polite" data-success>
+          <div class="success__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2>Takk! Forespørselen er sendt.</h2>
+          <p>Vi tar kontakt så snart vi kan. Haster det, ring oss på <a href={tel(company.phoneOffice)}>{company.phoneOffice}</a>.</p>
+          <button type="button" class="link-arrow" data-reset>Send en ny forespørsel <span class="arrow">→</span></button>
+        </div>
+      </form>
+
+      <aside class="info reveal" style="--d:120ms">
+        <div class="map">
+          <iframe title="Kart: Solheimveien 70, Lørenskog" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=10.9370%2C59.9235%2C10.9630%2C59.9345&layer=mapnik&marker=59.92895%2C10.94996"></iframe>
+        </div>
+        <dl>
+          <div><dt>Besøksadresse</dt><dd>{company.visit}</dd></div>
+          <div><dt>Fakturaadresse</dt><dd>{company.invoice}</dd></div>
+          <div><dt>Åpningstider</dt><dd>Alle hverdager, hele året</dd></div>
+          <div><dt>Org.nr</dt><dd>{company.orgnr}</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="kontaktpersoner">
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="eyebrow">Kontaktpersoner</span>
+          <h2>Ta kontakt direkte.</h2>
+        </div>
+        <div class="tabs reveal" role="tablist" aria-label="Filtrer kontaktpersoner" data-tabs>
+          {groups.map((g, i) => <button role="tab" aria-selected={i === 0 ? "true" : "false"} data-filter={g.v}>{g.l}</button>)}
+          <span class="tabs__pill" aria-hidden="true" data-pill></span>
+        </div>
+      </div>
+      <div class="team" data-team>
+        {team.map((p, i) => (
+          <article class="member reveal" style={`--d:${(i % 4) * 80}ms`} data-group={p.group}>
+            <div class="member__img"><img src={`/images/team/${p.img}.webp`} alt={p.name} width="300" height="300" loading="lazy" /></div>
+            <div class="member__body">
+              <span class="member__role">{p.role}</span>
+              <h3>{p.name}</h3>
+              <div class="member__links">
+                {p.phone && <a href={tel(p.phone)}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{p.phone}</a>}
+                <a href={`mailto:${p.email}`}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{p.email}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
+  .quick__item { position: relative; display: grid; gap: 6px; padding: 24px 26px; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .35s, background .35s, transform .45s var(--ease); }
+  .quick__item:hover { border-color: var(--blue); background: #f5f8fc; transform: translateY(-3px); }
+  .quick__label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--teal-ink); }
+  .quick__val { font-weight: 700; color: var(--ink-strong); font-size: 1.05rem; word-break: break-word; }
+  .quick__go { position: absolute; right: 22px; top: 22px; color: var(--blue); transition: transform .35s var(--ease); }
+  .quick__item:hover .quick__go { transform: translateX(4px); }
+  @media (max-width: 960px) { .quick { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .quick { grid-template-columns: 1fr; } }
+
+  .contact { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  @media (max-width: 960px) { .contact { grid-template-columns: 1fr; } }
+
+  .form { position: relative; display: grid; gap: 20px; padding: clamp(28px, 4vw, 48px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+  .form__head h2 { font-size: 1.8rem; }
+  .form__head p { color: var(--muted); margin-top: 6px; font-size: .92rem; }
+  .topics { border: 0; padding: 0; margin: 0; }
+  .topics legend { font-weight: 700; color: var(--ink-strong); margin-bottom: 12px; font-size: .95rem; }
+  .topics__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-block; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 99px; font-size: .9rem; font-weight: 600; cursor: pointer; transition: all .25s var(--ease); }
+  .chip:hover span { border-color: var(--teal); }
+  .chip input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--white); }
+  .chip input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .field { position: relative; }
+  .field input, .field textarea {
+    width: 100%; font: 500 1rem var(--font); color: var(--ink-strong); padding: 26px 16px 10px; border: 1.5px solid var(--line);
+    border-radius: var(--radius); background: var(--mist); transition: border-color .25s, background .25s; resize: vertical;
+  }
+  .field textarea { min-height: 150px; }
+  .field label { position: absolute; left: 17px; top: 18px; color: var(--muted); pointer-events: none; transition: all .22s var(--ease); font-size: 1rem; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: var(--white); }
+  .field input:focus + label, .field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label { top: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; color: var(--teal-ink); }
+  .err { display: none; color: #b3261e; font-size: .84rem; margin-top: 6px; }
+  .field.invalid input, .field.invalid textarea { border-color: #b3261e; background: #fdf5f4; }
+  .field.invalid .err, .form.consent-invalid .err--consent { display: block; }
+  .field.valid input, .field.valid textarea { border-color: var(--teal); }
+  .err--consent { margin-top: -12px; }
+
+  .consent { display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: .95rem; }
+  .consent input { position: absolute; opacity: 0; }
+  .consent .box { width: 22px; height: 22px; border: 1.5px solid #b8c1ca; border-radius: 4px; flex: none; transition: all .2s; display: grid; place-items: center; }
+  .consent input:checked + .box { background: var(--blue); border-color: var(--blue); }
+  .consent input:checked + .box::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  .consent input:focus-visible + .box { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .form .btn { justify-self: start; }
+
+  .success { position: absolute; inset: 0; background: var(--white); border-radius: var(--radius); display: grid; align-content: center; justify-items: start; gap: 14px; padding: clamp(28px, 5vw, 64px); opacity: 0; visibility: hidden; transform: translateY(10px); transition: all .5s var(--ease); }
+  .form.sent .success { opacity: 1; visibility: visible; transform: none; }
+  .success__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; }
+  .success h2 { font-size: 1.8rem; }
+  .success p { color: var(--muted); max-width: 40ch; }
+  .success a { color: var(--blue); font-weight: 700; }
+  .success button { border: 0; background-color: transparent; font: inherit; font-weight: 650; cursor: pointer; padding: 0 0 3px; }
+
+  .info { display: grid; gap: 28px; position: sticky; top: 100px; }
+  .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3.2; background: var(--mist); }
+  .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .info dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; }
+  .info dt { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--teal-ink); margin-bottom: 4px; }
+  .info dd { margin: 0; font-weight: 600; color: var(--ink-strong); }
+  @media (max-width: 960px) { .info { position: static; } }
+
+  .tabs { position: relative; display: inline-flex; gap: 2px; padding: 5px; background: var(--white); border: 1px solid var(--line); border-radius: 99px; flex-wrap: wrap; }
+  .tabs button { position: relative; z-index: 1; border: 0; background: none; padding: 10px 18px; border-radius: 99px; font: 650 .9rem var(--font); color: var(--muted); cursor: pointer; transition: color .3s; }
+  .tabs button[aria-selected="true"] { color: var(--white); }
+  .tabs button:not([aria-selected="true"]):hover { color: var(--ink-strong); }
+  .tabs__pill { position: absolute; top: 5px; left: 0; height: calc(100% - 10px); border-radius: 99px; background: var(--blue); transition: transform .45s var(--ease), width .45s var(--ease); }
+  @media (max-width: 640px) { .tabs { border-radius: var(--radius); } .tabs__pill { display: none; } .tabs button[aria-selected="true"] { background: var(--blue); } }
+
+  .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .member { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .45s var(--ease), box-shadow .45s var(--ease), opacity .4s; }
+  .member:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -28px rgba(20,50,90,.4); }
+  .member.is-hidden { display: none; }
+  .member.is-entering { animation: enter .5s var(--ease) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
+  .member__img { aspect-ratio: 1; overflow: hidden; background: #e7eaed; }
+  .member__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .member:hover .member__img img { transform: scale(1.04); }
+  .member__body { padding: 20px 22px 24px; }
+  .member__role { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--teal-ink); }
+  .member h3 { font-size: 1.12rem; margin: 6px 0 12px; }
+  .member__links { display: grid; gap: 6px; font-size: .88rem; }
+  .member__links a { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); transition: color .25s; word-break: break-all; }
+  .member__links svg { flex: none; color: var(--teal-ink); }
+  .member__links a:hover { color: var(--blue); }
+  @media (max-width: 1020px) { .team { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 720px) { .team { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) {
+    .team { grid-template-columns: 1fr; gap: 12px; }
+    .member { display: grid; grid-template-columns: 112px 1fr; }
+    .member__img { aspect-ratio: auto; height: 100%; }
+    .member__body { padding: 16px 18px; }
+  }
+</style>
+
+<script>
+  // ---------- Form: inline validation + feedback (demo, no backend) ----------
+  const form = document.querySelector("[data-form]");
+  const tema = new URLSearchParams(location.search).get("tema");
+  if (tema) { const r = form.querySelector(`input[name="tema"][value="${tema}"]`); if (r) r.checked = true; }
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const check = (el) => {
+    const f = el.closest(".field"); if (!f) return true;
+    const ok = el.type === "email" ? emailOk(el.value.trim()) : !el.required || el.value.trim().length > 1;
+    f.classList.toggle("invalid", !ok);
+    f.classList.toggle("valid", ok && el.value.trim() !== "");
+    return ok;
+  };
+  form.querySelectorAll(".field input, .field textarea").forEach((el) => {
+    el.addEventListener("blur", () => el.value && check(el));
+    el.addEventListener("input", () => el.closest(".field").classList.contains("invalid") && check(el));
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll(".field [required]").forEach((el) => { if (!check(el)) ok = false; });
+    const consent = form.querySelector('[name="samtykke"]');
+    form.classList.toggle("consent-invalid", !consent.checked);
+    if (!consent.checked) ok = false;
+    if (!ok) { form.querySelector(".invalid input, .invalid textarea")?.focus(); return; }
+    form.classList.add("sent");
+  });
+  form.querySelector("[name=samtykke]").addEventListener("change", (e) => e.target.checked && form.classList.remove("consent-invalid"));
+  form.querySelector("[data-reset]").addEventListener("click", () => {
+    form.reset(); form.classList.remove("sent");
+    form.querySelectorAll(".field").forEach((f) => f.classList.remove("valid", "invalid"));
+  });
+
+  // ---------- Team filter with sliding pill ----------
+  const tabs = document.querySelector("[data-tabs]");
+  const pill = document.querySelector("[data-pill]");
+  const members = [...document.querySelectorAll("[data-team] .member")];
+  const place = (b) => { const tr = tabs.getBoundingClientRect(), r = b.getBoundingClientRect(); pill.style.width = r.width + "px"; pill.style.transform = `translateX(${r.left - tr.left}px)`; };
+  const btns = [...tabs.querySelectorAll("button")];
+  requestAnimationFrame(() => place(btns[0]));
+  document.fonts?.ready.then(() => place(btns.find((b) => b.getAttribute("aria-selected") === "true")));
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    place(b);
+    const f = b.dataset.filter;
+    members.forEach((m) => {
+      const show = f === "alle" || m.dataset.group === f;
+      m.classList.toggle("is-hidden", !show);
+      m.classList.remove("is-entering"); m.classList.add("is-in");
+      if (show) { void m.offsetWidth; m.classList.add("is-entering"); }
+    });
+  }));
+  window.addEventListener("resize", () => place(btns.find((b) => b.getAttribute("aria-selected") === "true")));
+</script>

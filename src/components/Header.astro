@@ -1,0 +1,165 @@
+---
+import { nav, company, tel } from "../data/site.js";
+const { active = "/" } = Astro.props;
+---
+<div class="topbar">
+  <div class="container topbar__in">
+    <span class="topbar__open"><span class="dot" aria-hidden="true"></span>Åpent alle hverdager hele året</span>
+    <div class="topbar__links">
+      <a href={`mailto:${company.email}`}>{company.email}</a>
+      <a href={tel(company.phoneOffice)}>Kontor {company.phoneOffice}</a>
+      <a href={tel(company.phoneMobile)}>Mobil {company.phoneMobile}</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="container site-header__in">
+    <a href="/" class="brand" aria-label="Stillesby Ventilasjon Service — til forsiden">
+      <img src="/images/logo-svs.png" alt="Stillesby Ventilasjon Service AS" width="178" height="80" />
+    </a>
+
+    <nav class="mainnav" aria-label="Hovedmeny" data-nav>
+      <ul>
+        {nav.map((item) => (
+          <li>
+            {item.href ? (
+              <a href={item.href} class:list={["mainnav__link", { "is-active": item.href === active }]} aria-current={item.href === active ? "page" : undefined}>{item.label}</a>
+            ) : (
+              <a class="mainnav__link is-empty" aria-disabled="true">{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <span class="mainnav__indicator" aria-hidden="true" data-indicator></span>
+    </nav>
+
+    <div class="site-header__cta">
+      <a class="header-phone" href={tel(company.phoneOffice)}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        <span>{company.phoneOffice}</span>
+      </a>
+      <a class="btn btn--sm" href="/kontakt">Be om tilbud</a>
+    </div>
+
+    <button class="burger" aria-label="Åpne meny" aria-expanded="false" data-burger><span></span><span></span></button>
+  </div>
+
+  <div class="mobile-menu" data-mobile>
+    <ul>
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}>
+          {item.href ? <a href={item.href} class:list={[{ "is-active": item.href === active }]}>{item.label}</a> : <a class="is-empty" aria-disabled="true">{item.label}</a>}
+        </li>
+      ))}
+    </ul>
+    <div class="mobile-menu__foot">
+      <a href={tel(company.phoneOffice)}>Ring {company.phoneOffice}</a>
+      <a href={`mailto:${company.email}`}>{company.email}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .topbar { background: var(--slate); color: #dfe6ee; font-size: .82rem; position: relative; z-index: 51; }
+  .topbar__in { display: flex; justify-content: space-between; align-items: center; height: 40px; gap: 20px; }
+  .topbar__open { display: inline-flex; align-items: center; gap: 10px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(117,185,199,.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(117,185,199,0); } 100% { box-shadow: 0 0 0 0 rgba(117,185,199,0); } }
+  .topbar__links { display: flex; gap: 28px; }
+  .topbar__links a { transition: color .25s; }
+  .topbar__links a:hover { color: var(--white); }
+
+  .site-header {
+    position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96);
+    backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -18px rgba(20,40,70,.35); }
+  .site-header__in { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 32px; transition: height .35s var(--ease); }
+  .site-header.is-scrolled .site-header__in { height: 68px; }
+  .brand img { height: 52px; width: auto; transition: height .35s var(--ease); }
+  .site-header.is-scrolled .brand img { height: 42px; }
+
+  .mainnav { position: relative; }
+  .mainnav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .mainnav__link {
+    display: block; padding: 10px 16px; font-size: .95rem; font-weight: 650; color: var(--ink-strong);
+    border-radius: 4px; transition: color .25s; cursor: pointer;
+  }
+  .mainnav__link:hover, .mainnav__link.is-active { color: var(--blue); }
+  .mainnav__link.is-empty { cursor: default; }
+  .mainnav__indicator {
+    position: absolute; bottom: -2px; left: 0; height: 2px; width: 0; background: var(--teal);
+    transition: transform .45s var(--ease), width .45s var(--ease), opacity .3s; opacity: 0; pointer-events: none;
+  }
+
+  .site-header__cta { display: flex; align-items: center; gap: 20px; }
+  .header-phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: .95rem; color: var(--ink-strong); transition: color .25s; }
+  .header-phone svg { color: var(--teal-ink); }
+  .header-phone:hover { color: var(--blue); }
+  :global(.btn--sm) { padding: 12px 18px; font-size: .92rem; }
+
+  .burger { display: none; width: 44px; height: 44px; border: 0; background: none; position: relative; cursor: pointer; }
+  .burger span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--ink-strong); transition: transform .35s var(--ease), top .35s var(--ease); }
+  .burger span:first-child { top: 17px; } .burger span:last-child { top: 25px; }
+  .burger[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
+  .burger[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
+
+  .mobile-menu { display: none; }
+
+  @media (max-width: 1020px) {
+    .site-header { backdrop-filter: none; background: var(--white); }
+    .mainnav, .site-header__cta { display: none; }
+    .burger { display: block; }
+    .topbar__links a:not(:nth-child(2)) { display: none; }
+    .mobile-menu {
+      display: block; position: fixed; inset: 0; top: 0; z-index: -1; background: var(--white);
+      padding: calc(var(--header-h) + 64px) var(--gutter) 40px; opacity: 0; visibility: hidden;
+      transition: opacity .35s var(--ease), visibility .35s;
+    }
+    .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+    .mobile-menu li { border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(12px); transition: opacity .4s var(--ease), transform .4s var(--ease); transition-delay: calc(var(--i) * 60ms + 80ms); }
+    .mobile-menu a { display: block; padding: 18px 0; font-size: 1.6rem; font-weight: 700; color: var(--ink-strong); }
+    .mobile-menu a.is-active { color: var(--blue); }
+    .mobile-menu__foot { margin-top: 32px; display: grid; gap: 6px; }
+    .mobile-menu__foot a { font-size: 1rem; font-weight: 600; padding: 6px 0; color: var(--muted); }
+    .site-header.menu-open .mobile-menu { opacity: 1; visibility: visible; }
+    .site-header.menu-open .mobile-menu li { opacity: 1; transform: none; }
+  }
+  @media (max-width: 560px) { .topbar__open { display: none; } .topbar__in { justify-content: center; } }
+</style>
+
+<script>
+  const header = document.querySelector("[data-header]");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Sliding underline: follows the hovered option, rests on the current page.
+  const navEl = document.querySelector("[data-nav]");
+  const ind = document.querySelector("[data-indicator]");
+  if (navEl && ind) {
+    const links = [...navEl.querySelectorAll(".mainnav__link")];
+    const active = navEl.querySelector(".mainnav__link.is-active");
+    const moveTo = (el) => {
+      if (!el) { ind.style.opacity = "0"; return; }
+      const nr = navEl.getBoundingClientRect(), r = el.getBoundingClientRect();
+      ind.style.width = r.width - 32 + "px";
+      ind.style.transform = `translateX(${r.left - nr.left + 16}px)`;
+      ind.style.opacity = "1";
+    };
+    requestAnimationFrame(() => moveTo(active));
+    links.forEach((l) => l.addEventListener("mouseenter", () => moveTo(l)));
+    navEl.addEventListener("mouseleave", () => moveTo(active));
+    window.addEventListener("resize", () => moveTo(active));
+    document.fonts?.ready.then(() => moveTo(active));
+  }
+
+  const burger = document.querySelector("[data-burger]");
+  burger?.addEventListener("click", () => {
+    const open = header.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Lukk meny" : "Åpne meny");
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+</script>

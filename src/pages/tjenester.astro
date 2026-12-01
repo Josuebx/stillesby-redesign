@@ -1,0 +1,240 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const subnav = [
+  { id: "ventilasjon", label: "Ventilasjon" },
+  { id: "service", label: "Service og vedlikehold" },
+  { id: "automatikk", label: "Automatikk" },
+  { id: "kunder", label: "Hvem vi jobber for" },
+  { id: "faq", label: "Spørsmål og svar" },
+];
+const ventSteps = [
+  { t: "Planlegging", d: "Behov, løsning og rammer avklares sammen med deg." },
+  { t: "Prosjektering", d: "Anlegget dimensjoneres og tegnes for bygget." },
+  { t: "Varekjøp", d: "Vi håndterer innkjøp av aggregater, kanaler og komponenter." },
+  { t: "Montering og installasjon", d: "Utført av våre egne montører." },
+  { t: "Innregulering", d: "Luftmengder justeres slik at anlegget leverer som prosjektert." },
+];
+const faq = [
+  { q: "Hvor ofte bør ventilasjonsanlegget ha service?", a: "Vi anbefaler minimum årlig service på ventilasjonsanlegg. Jevnlig vedlikehold sikrer god luftkvalitet og holder driftskostnadene lave." },
+  { q: "Hvor utfører dere oppdrag?", a: "Våre oppdrag er over hele landet, men vi har flest jobber på Østlandet. Vi har kontorer i Lørenskog og på Ørje." },
+  { q: "Hvilke godkjenninger har dere?", a: "Vi har sentral godkjenning for ansvarsrett, utstedt av Statens bygningstekniske etat, og er registrert i StartBANK — kvalifikasjonsordningen for bygg- og anleggsnæringen." },
+  { q: "Tar dere små jobber også?", a: "Ja. Kundens ønsker er i fokus uavhengig av størrelse på jobben." },
+  { q: "Når kan jeg nå dere?", a: "Vi holder åpent alle hverdager hele året. Ring kontoret på 69 89 60 10 eller send en forespørsel via kontaktskjemaet." },
+];
+---
+<Layout title="Tjenester — Stillesby Ventilasjon Service" description="Ventilasjon, service og vedlikehold og automatikkmontering for offentlig sektor, industri og næringsbygg." active="/tjenester">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs reveal" aria-label="Brødsmuler"><a href="/">Forside</a><span>/</span><span>Tjenester</span></nav>
+      <div class="page-hero__grid">
+        <div class="reveal">
+          <span class="eyebrow">Våre tjenester</span>
+          <h1>Bred kompetanse innenfor hele ventilasjonsfaget.</h1>
+        </div>
+        <p class="lead reveal" style="--d:120ms">Fra planlegging og prosjektering til montering, innregulering og jevnlig service — alt tilrettelagt for å passe kundene best mulig.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="subnav" data-subnav>
+    <div class="container">
+      <ul>
+        {subnav.map((s) => <li><a href={`#${s.id}`} data-spy={s.id}>{s.label}</a></li>)}
+      </ul>
+      <span class="subnav__bar" data-subbar aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- 01 VENTILASJON -->
+  <section class="section svc" id="ventilasjon" data-section>
+    <div class="container svc__grid">
+      <figure class="svc__media img-reveal"><img src="/images/ventilasjon.webp" alt="Ventilasjonskanaler montert i tak" width="770" height="433" loading="lazy" /></figure>
+      <div class="svc__body">
+        <span class="svc__no reveal">01</span>
+        <h2 class="reveal">Ventilasjon</h2>
+        <p class="lead reveal">Vi hjelper med planlegging, prosjektering, varekjøp, montering, installasjon og innregulering — i nybygg, og ved ombygging og modernisering ved rehabilitering.</p>
+        <div class="split reveal">
+          <div><h3>Nybygg</h3><p>Montering av komplette ventilasjonsanlegg i nye bygg.</p></div>
+          <div><h3>Rehabilitering</h3><p>Ombygging og modernisering av eksisterende anlegg.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <ol class="flow">
+        {ventSteps.map((s, i) => (
+          <li class="reveal" style={`--d:${i * 80}ms`}><span>{String(i + 1).padStart(2, "0")}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 SERVICE -->
+  <section class="section section--mist svc" id="service" data-section>
+    <div class="container svc__grid svc__grid--rev">
+      <figure class="svc__media img-reveal"><img src="/images/service.webp" alt="Servicetekniker utfører vedlikehold på ventilasjonsanlegg i himling" width="770" height="433" loading="lazy" /></figure>
+      <div class="svc__body">
+        <span class="svc__no reveal">02</span>
+        <h2 class="reveal">Service og vedlikehold</h2>
+        <p class="lead reveal">Vi utfører service og vedlikehold på alle typer ventilasjonsanlegg. Jevnlig vedlikehold sikrer god luftkvalitet og holder driftskostnadene lave.</p>
+        <div class="notice reveal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <p><strong>Vi anbefaler minimum årlig service</strong> på ventilasjonsanlegg.</p>
+        </div>
+        <ul class="checks reveal">
+          <li>Energieffektivitet som kan gi store økonomiske besparelser</li>
+          <li>Sunnere inneklima</li>
+          <li>Redusert luftfuktighet forebygger kondens og fuktskader</li>
+          <li>Raskere fjerning av forurenset luft og lukt</li>
+        </ul>
+        <a class="btn reveal" href="/kontakt?tema=service">Bestill service <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 AUTOMATIKK -->
+  <section class="section svc" id="automatikk" data-section>
+    <div class="container auto">
+      <div class="reveal">
+        <span class="svc__no">03</span>
+        <h2>Automatikk</h2>
+      </div>
+      <div class="auto__body reveal" style="--d:100ms">
+        <p class="lead">Vi utfører automatikkmontering som del av ventilasjonsleveransen — slik at anlegget styres riktig og leverer det det er prosjektert for.</p>
+        <a class="link-arrow" href="/kontakt?tema=automatikk">Spør oss om automatikk <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KUNDER -->
+  <section class="section section--slate" id="kunder" data-section>
+    <div class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <span class="eyebrow">Hvem vi jobber for</span>
+          <h2>Offentlig sektor, industri og næringsbygg.</h2>
+        </div>
+        <p class="reveal kunder-lead">Oppdrag over hele landet, med flest jobber på Østlandet.</p>
+      </div>
+      <div class="sectors3">
+        <article class="reveal"><span>A</span><h3>Offentlig sektor</h3><p>Ventilasjon og service i offentlige bygg.</p></article>
+        <article class="reveal" style="--d:100ms"><span>B</span><h3>Industri</h3><p>Anlegg tilpasset krevende driftsmiljøer.</p></article>
+        <article class="reveal" style="--d:200ms"><span>C</span><h3>Næringsbygg</h3><p>Kontor- og forretningsbygg, nye og eksisterende.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" data-section>
+    <div class="container faq">
+      <div class="reveal">
+        <span class="eyebrow">Spørsmål og svar</span>
+        <h2>Det kunder ofte lurer på.</h2>
+      </div>
+      <div class="faq__list reveal" style="--d:100ms">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}<span class="pm" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Usikker på hva anlegget ditt trenger?" text="Beskriv situasjonen kort, så hjelper vi deg å finne riktig løsning — enten det gjelder nytt anlegg, ombygging eller service." />
+</Layout>
+
+<style>
+  .subnav { position: sticky; top: 68px; z-index: 40; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+  .subnav .container { position: relative; }
+  .subnav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .subnav a { display: block; padding: 18px 16px; white-space: nowrap; font-size: .92rem; font-weight: 650; color: var(--muted); transition: color .25s; }
+  .subnav a:hover, .subnav a.is-current { color: var(--ink-strong); }
+  .subnav__bar { position: absolute; bottom: -1px; left: 0; height: 2px; background: var(--blue); width: 0; transition: transform .45s var(--ease), width .45s var(--ease); }
+
+  .svc__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .svc__grid--rev .svc__media { order: 2; }
+  .svc__media { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; }
+  .svc__media img { width: 100%; height: 100%; object-fit: cover; }
+  .svc__body { display: grid; gap: 20px; justify-items: start; }
+  .svc__no { font-size: .85rem; font-weight: 700; color: var(--teal-ink); letter-spacing: .1em; display: block; margin-bottom: 10px; }
+  .svc__body .svc__no { margin: 0; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; margin-top: 8px; }
+  .split > div { border-top: 2px solid var(--teal); padding-top: 16px; }
+  .split h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .split p { color: var(--muted); font-size: .95rem; }
+
+  .flow { list-style: none; padding: 0; margin: clamp(56px, 7vw, 88px) 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: s; }
+  .flow li { padding: 26px 22px 28px; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .35s, background .35s, transform .45s var(--ease); }
+  .flow li:hover { border-color: var(--teal); background: var(--teal-soft); transform: translateY(-4px); }
+  .flow span { font-size: .8rem; font-weight: 700; color: var(--teal-ink); }
+  .flow h3 { font-size: 1.05rem; margin: 12px 0 6px; }
+  .flow p { font-size: .9rem; color: var(--muted); }
+
+  .notice { display: flex; gap: 14px; align-items: center; padding: 16px 20px; background: var(--white); border-left: 3px solid var(--blue); border-radius: 0 var(--radius) var(--radius) 0; color: var(--blue); width: 100%; }
+  .notice p { color: var(--ink); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .checks li { position: relative; padding-left: 32px; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f7f90' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+  .auto { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 96px); }
+  .auto__body { display: grid; gap: 24px; justify-items: start; }
+
+  .kunder-lead { color: #c9d3de; max-width: 36ch; }
+  .sectors3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sectors3 article { padding: 36px 32px 40px; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); transition: background .4s, border-color .4s, transform .45s var(--ease); }
+  .sectors3 article:hover { background: var(--slate-deep); border-color: var(--teal); transform: translateY(-4px); }
+  .sectors3 span { font-size: .8rem; font-weight: 700; color: var(--teal); letter-spacing: .12em; }
+  .sectors3 h3 { margin: 40px 0 8px; font-size: 1.4rem; }
+  .sectors3 p { color: #c3cdd8; }
+
+  .faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(32px, 6vw, 96px); }
+  .faq h2 { margin-top: 14px; }
+  .faq__list { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 24px 0; font-weight: 700; font-size: 1.08rem; color: var(--ink-strong); transition: color .25s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--blue); }
+  .pm { position: relative; width: 14px; height: 14px; flex: none; }
+  .pm::before, .pm::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: currentColor; transition: transform .35s var(--ease); }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { transform: rotate(0); }
+  .faq__a { padding: 0 48px 26px 0; color: var(--muted); animation: open .4s var(--ease); }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+
+  @media (max-width: 1020px) { .subnav { top: 68px; } .flow { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) {
+    .svc__grid, .auto, .faq { grid-template-columns: 1fr; }
+    .svc__grid--rev .svc__media { order: 0; }
+    .sectors3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .flow, .split { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // Scroll-spy with sliding underline
+  const links = [...document.querySelectorAll("[data-spy]")];
+  const bar = document.querySelector("[data-subbar]");
+  const list = document.querySelector("[data-subnav] ul");
+  const setBar = (a, follow = true) => {
+    links.forEach((l) => l.classList.toggle("is-current", l === a));
+    if (!a) { bar.style.width = "0"; return; }
+    const cr = bar.parentElement.getBoundingClientRect(), r = a.getBoundingClientRect();
+    bar.style.width = r.width - 32 + "px";
+    bar.style.transform = `translateX(${r.left - cr.left + 16}px)`;
+    if (follow && list.scrollWidth > list.clientWidth) list.scrollTo({ left: a.offsetLeft - list.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
+  };
+  const sections = [...document.querySelectorAll("[data-section]")];
+  let current = null;
+  const onScroll = () => {
+    const y = window.innerHeight * 0.35;
+    let found = null;
+    sections.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) found = s.id; });
+    if (found !== current) { current = found; setBar(links.find((l) => l.dataset.spy === found)); }
+  };
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  list.addEventListener("scroll", () => setBar(links.find((l) => l.dataset.spy === current), false), { passive: true });
+  window.addEventListener("resize", () => setBar(links.find((l) => l.dataset.spy === current), false));
+</script>
